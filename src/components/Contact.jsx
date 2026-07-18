@@ -17,15 +17,17 @@ export default function Contact() {
     setError('');
     
     try {
-      // Use environment variable for production, fallback to localhost for development
-      const apiUrl = import.meta.env.VITE_API_URL 
-        ? `${import.meta.env.VITE_API_URL}/api/contact` 
-        : 'http://localhost:5000/api/contact';
-
-      const response = await fetch(apiUrl, {
+      // We are using Web3Forms because Render Free Tier blocks outbound SMTP connections.
+      // This sends the email directly from the frontend!
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          access_key: "b95d7d5b-3d30-4a07-b79c-ee778f88f718",
+          name: form.name,
+          email: form.email,
+          message: form.message
+        })
       });
       
       if (response.ok) {
