@@ -31,11 +31,17 @@ const db = new sqlite3.Database('./contacts.db', (err) => {
 
 // Email Setup (Nodemailer)
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true, // true for 465, false for other ports
   auth: {
     user: process.env.EMAIL_USER || 'your-email@gmail.com', // Sender email
     pass: process.env.EMAIL_PASS || 'your-app-password',    // App password
   },
+  // Sometimes required on cloud servers to prevent IPv6 timeout issues
+  tls: {
+    rejectUnauthorized: false
+  }
 });
 
 // API Routes
